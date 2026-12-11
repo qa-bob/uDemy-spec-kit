@@ -49,6 +49,43 @@ uvx --from git+https://github.com/github/spec-kit.git specify init --here --inte
 
 Also installed: `/speckit.checklist` and `/speckit.converge` (Spec Kit 1.5.1.dev0).
 
+## Testing tools
+
+| Tool | Purpose | Install |
+|---|---|---|
+| [Zod](https://zod.dev) | TypeScript schema validation for API requests and responses | `npm install` |
+| [Vitest](https://vitest.dev) | Unit tests for schemas and code | `npm install` |
+| [Playwright](https://playwright.dev) | End-to-end UI tests in TypeScript (Chromium, Firefox, WebKit) | `npm install` then `npm run playwright:install` |
+| [Schemathesis](https://schemathesis.readthedocs.io) | Property-based API testing from an OpenAPI spec | `pip install -r requirements-dev.txt` |
+
+```bash
+cp .env.example .env        # then fill in real values (never committed)
+npm install
+npm test                    # Vitest + Zod schema tests
+npm run typecheck
+pip install -r requirements-dev.txt
+npm run test:api:fuzz       # Schemathesis against $OPENAPI_SCHEMA_URL
+```
+
+### Playwright layout
+
+| Path | What it holds |
+|---|---|
+| `playwright.config.ts` | Browsers, base URL, reporters, retries, trace/screenshot/video settings |
+| `test/e2e/specs/` | Test specs (`*.spec.ts`) |
+| `test/e2e/pages/` | Page objects (extend `BasePage`) |
+| `test/e2e/fixtures/` | Custom fixtures that inject page objects into tests |
+| `test/e2e/setup/` | Auth setup that runs once and saves session state to `test/e2e/.auth/` (git-ignored) |
+
+```bash
+npm run playwright:install   # one-time browser download
+npm run test:e2e             # all browsers, headless
+npm run test:e2e:ui          # interactive UI mode
+npm run test:e2e:report      # open the last HTML report
+```
+
+Schemathesis reports are written to `test/api/.schemathesis/`, which is git-ignored.
+
 ## Resources
 
 - [Spec Kit on GitHub](https://github.com/github/spec-kit)

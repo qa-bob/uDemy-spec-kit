@@ -1,0 +1,139 @@
+# =============================================================
+# uDemy-spec-kit .gitignore
+# =============================================================
+
+# ---------- Claude Code ----------
+# Personal, machine-specific overrides (shared settings.json IS committed)
+.claude/settings.local.json
+# Claude harness state
+.claude/.hooks-matrix.stamp
+
+# ---------- Environment / local settings ----------
+.env
+.env.*
+!.env.example
+.local
+.local/
+*.local
+*.local.*
+env/
+.envrc
+
+# ---------- Authentication / secrets ----------
+# Saved logins, tokens, and API credentials for test runs
+.auth/
+**/.auth/
+auth.json
+*.auth.json
+auth-state.json
+storageState.json
+**/storage-state*.json
+credentials.json
+*credentials*.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.pypirc
+
+# ---------- Dependencies / lock files ----------
+node_modules/
+yarn.lock
+.yarn/
+.pnp.*
+.pnpm-store/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---------- Build output ----------
+dist/
+build/
+out/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# ---------- Test output / reports ----------
+coverage/
+.nyc_output/
+test-results/
+test-reports/
+reports/
+playwright-report/
+blob-report/
+playwright/.cache/
+test/e2e/.auth/
+trace.zip
+junit*.xml
+allure-results/
+allure-report/
+# Vitest
+.vitest/
+vitest-report/
+**/__vitest__/
+# Schemathesis / Hypothesis
+test/api/.schemathesis/
+schemathesis-report/
+.hypothesis/
+.pytest_cache/
+
+# ---------- Executive reporting ----------
+config/executive-report.html
+config/executive-dashboard.html
+executive-report*/
+executive-dashboard*/
+
+# ---------- Screenshots / video ----------
+screenshots/
+**/screenshots/
+videos/
+**/videos/
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+*.gif
+
+# ---------- Logs ----------
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Temp files ----------
+tmp/
+temp/
+.tmp/
+.cache/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# ---------- IDE / editor ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.iml
+*.code-workspace
+.history/
+.cursor/
+
+# ---------- OS ----------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini

@@ -1,0 +1,12 @@
+# Schemathesis configuration — loaded automatically from the repo root.
+# Docs: https://schemathesis.readthedocs.io/en/stable/configuration/
+#
+# Run:  schemathesis run "$OPENAPI_SCHEMA_URL"
+# Secrets come from environment variables (see .env.example), never this file.
+
+# Uncomment once the API under test needs auth (must stay above any [section]):
+# headers = { Authorization = "Bearer ${API_TOKEN}" }
+
+# Keep all run output inside the git-ignored folder
+[reports]
+directory = "test/api/.schemathesis/reports"
