@@ -7,6 +7,16 @@ test.describe("Docs tab", () => {
     await expect(docsPage.heading("Installation")).toBeVisible();
   });
 
+  test("Installation section loads with its content", async ({ docsPage, page }) => {
+    await docsPage.goto();
+    await expect(page).toHaveURL(/\/docs\/intro$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Installation" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Introduction" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Installing Playwright" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "System requirements" })).toBeVisible();
+    await expect(docsPage.sidebarLink("Installation")).toHaveAttribute("aria-current", "page");
+  });
+
   test("is marked as the active tab on a docs page", async ({ docsPage }) => {
     await docsPage.goto();
     await expect(docsPage.docsTab).toHaveAttribute("aria-current", "page");
